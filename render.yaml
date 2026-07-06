@@ -1,0 +1,32 @@
+# Render.com 배포 설정
+# https://render.com 에 가입 후 "New Blueprint"로 이 파일을 연결하면 자동 설정됩니다.
+# DB는 Supabase 무료 플랜 사용 (https://supabase.com)
+
+services:
+  - type: web
+    name: incompanytrading-api
+    env: node
+    region: singapore   # 한국과 가장 가까운 리전
+    plan: free           # 무료 플랜 (월 750시간, 15분 비활성 시 슬립)
+    buildCommand: cd backend && npm ci && npm run build
+    startCommand: cd backend && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: DATABASE_URL
+        sync: false      # Render 대시보드에서 Supabase 연결 문자열 직접 입력
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        value: https://qotmdgkr-pixel.github.io
+      - key: UPLOAD_DIR
+        value: uploads
+      - key: WEBAUTHN_RP_ID
+        value: qotmdgkr-pixel.github.io
+      - key: WEBAUTHN_ORIGIN
+        value: https://qotmdgkr-pixel.github.io

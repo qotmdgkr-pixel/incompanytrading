@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>사내마켓 디자인 안 비교</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, 'Pretendard', sans-serif; background: #111; }
+
+.wrapper {
+  display: flex;
+  gap: 24px;
+  padding: 32px 24px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.phone-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.label {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+.phone {
+  width: 320px;
+  height: 640px;
+  border-radius: 32px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─────────────── 안 1: 당근마켓 (오렌지 소셜) ─────────────── */
+.a1 { background: #FFFBF5; }
+.a1-header {
+  background: #fff;
+  padding: 0 16px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #FFE8D6;
+  flex-shrink: 0;
+}
+.a1-logo { font-size: 17px; font-weight: 800; color: #FF6F0F; display:flex;align-items:center;gap:6px; }
+.a1-btn { background:#FF6F0F; color:#fff; border:none; border-radius:10px; padding:6px 12px; font-size:13px; font-weight:600; cursor:pointer; }
+.a1-body { flex:1; overflow-y:auto; padding:12px; display:flex;flex-direction:column;gap:8px; }
+
+.a1-search {
+  display:flex; gap:8px;
+}
+.a1-search input {
+  flex:1; border: 1.5px solid #FFD6B8; border-radius:12px; padding:9px 14px;
+  font-size:13px; background:#fff; outline:none; color:#333;
+}
+.a1-search input::placeholder { color:#ccc; }
+
+.a1-cats {
+  display:flex; gap:8px; overflow-x:auto; padding:2px 0;
+  scrollbar-width:none;
+}
+.a1-cat {
+  flex-shrink:0; padding:6px 14px; border-radius:20px; font-size:12px; font-weight:600;
+  border: 1.5px solid #FFD6B8; color:#888; background:#fff; cursor:pointer;
+}
+.a1-cat.active { background:#FF6F0F; color:#fff; border-color:#FF6F0F; }
+
+.a1-section-title { font-size:13px; font-weight:700; color:#111; }
+
+.a1-card {
+  background:#fff;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow: 0 2px 16px rgba(255,111,15,0.08);
+}
+.a1-card-img {
+  width:100%; height:160px; background:linear-gradient(135deg,#FFE0C8 0%,#FFD0A8 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:48px;
+}
+.a1-card-img.blue { background:linear-gradient(135deg,#D0E8FF 0%,#B0D0FF 100%); }
+.a1-card-img.green { background:linear-gradient(135deg,#C8F0D8 0%,#A8E8C0 100%); }
+.a1-card-body { padding:12px; }
+.a1-card-title { font-size:14px; font-weight:700; color:#111; }
+.a1-card-sub { font-size:11px; color:#999; margin-top:2px; }
+.a1-card-row { display:flex; align-items:center; justify-content:space-between; margin-top:8px; }
+.a1-price { font-size:15px; font-weight:800; color:#111; }
+.a1-badge { font-size:10px; background:#FFF0E6; color:#FF6F0F; border-radius:6px; padding:2px 6px; font-weight:600; }
+.a1-badge.share { background:#E6F7F0; color:#00A86B; }
+.a1-meta { font-size:11px; color:#ccc; display:flex;align-items:center;gap:4px; }
+
+.a1-nav {
+  background:#fff; border-top:1px solid #FFE8D6;
+  display:flex; height:56px; flex-shrink:0;
+}
+.a1-nav-item {
+  flex:1; display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px; font-size:10px; color:#ccc; cursor:pointer;
+}
+.a1-nav-item.active { color:#FF6F0F; }
+.a1-nav-icon { font-size:20px; }
+
+/* ─────────────── 안 2: 기업 미니멀 (Slate + Cyan) ─────────────── */
+.a2 { background: #fff; }
+.a2-header {
+  background: #0F172A;
+  padding: 0 16px;
+  height: 52px;
+  display:flex; align-items:center; justify-content:space-between;
+  flex-shrink:0;
+}
+.a2-logo { font-size:16px; font-weight:700; color:#fff; display:flex;align-items:center;gap:6px; }
+.a2-logo span { color:#06B6D4; }
+.a2-btn { background:#06B6D4; color:#fff; border:none; border-radius:8px; padding:6px 12px; font-size:13px; font-weight:600; cursor:pointer; }
+.a2-body { flex:1; overflow-y:auto; }
+
+.a2-search-bar {
+  background:#F8FAFC; padding:10px 16px; border-bottom:1px solid #E2E8F0;
+}
+.a2-search-bar input {
+  width:100%; border:1px solid #E2E8F0; border-radius:8px; padding:9px 14px;
+  font-size:13px; background:#fff; outline:none; color:#333;
+}
+.a2-search-bar input::placeholder { color:#94A3B8; }
+
+.a2-tab-bar {
+  display:flex; border-bottom: 1px solid #E2E8F0;
+  overflow-x:auto; scrollbar-width:none; background:#fff;
+}
+.a2-tab {
+  flex-shrink:0; padding:10px 16px; font-size:13px; font-weight:500; color:#94A3B8;
+  border-bottom: 2px solid transparent; cursor:pointer; white-space:nowrap;
+}
+.a2-tab.active { color:#06B6D4; border-bottom-color:#06B6D4; font-weight:700; }
+
+.a2-list { padding:0; }
+.a2-item {
+  display:flex; gap:12px; padding:14px 16px; border-bottom:1px solid #F1F5F9;
+  cursor:pointer; align-items:center;
+}
+.a2-item:hover { background:#F8FAFC; }
+.a2-thumb {
+  width:56px; height:56px; border-radius:8px; flex-shrink:0;
+  background:linear-gradient(135deg,#E0F2FE,#BAE6FD); display:flex;align-items:center;justify-content:center;font-size:22px;
+}
+.a2-thumb.g { background:linear-gradient(135deg,#DCFCE7,#BBF7D0); }
+.a2-thumb.o { background:linear-gradient(135deg,#FEF3C7,#FDE68A); }
+.a2-info { flex:1; }
+.a2-title { font-size:14px; font-weight:600; color:#0F172A; }
+.a2-sub { font-size:11px; color:#94A3B8; margin-top:2px; }
+.a2-right { text-align:right; }
+.a2-price { font-size:14px; font-weight:700; color:#0F172A; }
+.a2-badge { font-size:10px; color:#06B6D4; background:#E0F2FE; border-radius:4px; padding:1px 5px; font-weight:600; margin-top:3px; display:inline-block; }
+.a2-badge.share { color:#10B981; background:#D1FAE5; }
+.a2-badge.sale { color:#0F172A; background:#F1F5F9; }
+
+.a2-nav {
+  background:#fff; border-top:1px solid #E2E8F0;
+  display:flex; height:56px; flex-shrink:0;
+}
+.a2-nav-item {
+  flex:1; display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px; font-size:10px; color:#CBD5E1; cursor:pointer;
+}
+.a2-nav-item.active { color:#06B6D4; }
+.a2-nav-icon { font-size:18px; }
+
+/* ─────────────── 안 3: 토스 모던 (Violet) ─────────────── */
+.a3 { background: #F5F3FF; }
+.a3-header {
+  background: #fff;
+  padding: 0 16px;
+  height: 52px;
+  display:flex; align-items:center; justify-content:space-between;
+  flex-shrink:0;
+}
+.a3-logo { font-size:17px; font-weight:800; color:#111; }
+.a3-logo span { background:linear-gradient(90deg,#7C3AED,#A855F7); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.a3-header-right { display:flex; gap:10px; align-items:center; }
+.a3-icon-btn { background:none; border:none; font-size:20px; cursor:pointer; }
+.a3-body { flex:1; overflow-y:auto; padding:12px; display:flex;flex-direction:column;gap:10px; }
+
+.a3-banner {
+  background:linear-gradient(135deg, #7C3AED 0%, #A855F7 100%);
+  border-radius:16px; padding:16px; color:#fff;
+}
+.a3-banner-label { font-size:10px; font-weight:700; letter-spacing:1px; opacity:0.8; margin-bottom:4px; }
+.a3-banner-title { font-size:15px; font-weight:700; }
+.a3-banner-sub { font-size:11px; opacity:0.75; margin-top:2px; }
+
+.a3-search {
+  display:flex; gap:8px;
+}
+.a3-search input {
+  flex:1; border:none; border-radius:12px; padding:10px 14px;
+  font-size:13px; background:#fff; outline:none; color:#333;
+  box-shadow: 0 2px 8px rgba(124,58,237,0.08);
+}
+.a3-search input::placeholder { color:#C4B5FD; }
+.a3-search-btn {
+  background:linear-gradient(135deg,#7C3AED,#A855F7); color:#fff; border:none;
+  border-radius:12px; padding:10px 14px; font-size:13px; cursor:pointer;
+}
+
+.a3-cats { display:flex; gap:6px; overflow-x:auto; padding:2px 0; scrollbar-width:none; }
+.a3-cat {
+  flex-shrink:0; padding:7px 14px; border-radius:20px; font-size:12px; font-weight:600;
+  background:#fff; color:#7C3AED; cursor:pointer;
+  box-shadow: 0 1px 4px rgba(124,58,237,0.1);
+}
+.a3-cat.active {
+  background:linear-gradient(135deg,#7C3AED,#A855F7); color:#fff;
+  box-shadow: 0 4px 12px rgba(124,58,237,0.3);
+}
+
+.a3-card {
+  background:#fff;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow: 0 4px 24px rgba(124,58,237,0.08);
+  display:flex; gap:0;
+}
+.a3-card-img {
+  width:96px; height:96px; flex-shrink:0;
+  background:linear-gradient(135deg,#EDE9FE,#DDD6FE);
+  display:flex;align-items:center;justify-content:center;font-size:32px;
+}
+.a3-card-img.b { background:linear-gradient(135deg,#DBEAFE,#BFDBFE); }
+.a3-card-img.g { background:linear-gradient(135deg,#D1FAE5,#A7F3D0); }
+.a3-card-body { padding:12px; flex:1; display:flex;flex-direction:column;justify-content:space-between; }
+.a3-card-title { font-size:14px; font-weight:700; color:#111; }
+.a3-card-team { font-size:11px; color:#A78BFA; font-weight:600; }
+.a3-card-bottom { display:flex; align-items:center; justify-content:space-between; }
+.a3-price { font-size:15px; font-weight:800; color:#7C3AED; }
+.a3-price.share { color:#059669; }
+.a3-negotiate { font-size:10px; color:#A855F7; background:#F3E8FF; border-radius:6px; padding:1px 6px; font-weight:600; }
+.a3-heart { font-size:11px; color:#C4B5FD; }
+
+.a3-fab {
+  position:absolute; bottom:68px; right:16px;
+  width:48px;height:48px; border-radius:50%;
+  background:linear-gradient(135deg,#7C3AED,#A855F7);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px; color:#fff;
+  box-shadow: 0 8px 24px rgba(124,58,237,0.4);
+}
+
+.a3-nav {
+  background:#fff; border-top:1px solid #EDE9FE;
+  display:flex; height:56px; flex-shrink:0;
+}
+.a3-nav-item {
+  flex:1; display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px; font-size:10px; color:#C4B5FD; cursor:pointer;
+}
+.a3-nav-item.active { color:#7C3AED; }
+.a3-nav-icon { font-size:20px; }
+
+/* ─── 선택 버튼 ─── */
+.pick-btn {
+  padding: 10px 32px;
+  border-radius: 12px;
+  border: 2px solid #fff;
+  color: #fff;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.pick-btn:hover { background: rgba(255,255,255,0.15); }
+.pick-btn.a { border-color:#FF6F0F; color:#FF6F0F; }
+.pick-btn.a:hover { background:#FF6F0F; color:#fff; }
+.pick-btn.b { border-color:#06B6D4; color:#06B6D4; }
+.pick-btn.b:hover { background:#06B6D4; color:#fff; }
+.pick-btn.c { border-color:#A855F7; color:#A855F7; }
+.pick-btn.c:hover { background:#A855F7; color:#fff; }
+
+.title-bar {
+  text-align:center; padding:24px 0 8px; color:#fff;
+  font-size:22px; font-weight:800;
+}
+.sub-title { text-align:center; color:#888; font-size:14px; padding-bottom:16px; }
+</style>
+</head>
+<body>
+<div class="title-bar">사내마켓 디자인 안 비교</div>
+<div class="sub-title">3가지 디자인 방향 — 마음에 드는 안을 선택해주세요</div>
+<div class="wrapper">
+
+  <!-- ===== 안 1: 당근마켓 스타일 ===== -->
+  <div class="phone-wrap">
+    <div class="label">안 1 · 당근 소셜 (오렌지)</div>
+    <div class="phone a1">
+      <div class="a1-header">
+        <div class="a1-logo">🛍 사내마켓</div>
+        <button class="a1-btn">+ 글쓰기</button>
+      </div>
+      <div class="a1-body">
+        <div class="a1-search">
+          <input placeholder="🔍  어떤 물건을 찾으세요?" />
+        </div>
+        <div class="a1-cats">
+          <div class="a1-cat active">전체</div>
+          <div class="a1-cat">📱 전자</div>
+          <div class="a1-cat">👗 패션</div>
+          <div class="a1-cat">📚 도서</div>
+          <div class="a1-cat">🏠 가구</div>
+          <div class="a1-cat">⚽ 스포츠</div>
+        </div>
+        <div class="a1-section-title">🔥 인기 게시글</div>
+        <div class="a1-card">
+          <div class="a1-card-img">💻</div>
+          <div class="a1-card-body">
+            <div class="a1-card-title">MacBook Pro 2021 M1</div>
+            <div class="a1-card-sub">📍 본사 3층 카페 · 디자인팀</div>
+            <div class="a1-card-row">
+              <div class="a1-price">1,200,000원 <span class="a1-badge">협의가능</span></div>
+              <div class="a1-meta">♡ 12</div>
+            </div>
+          </div>
+        </div>
+        <div class="a1-card">
+          <div class="a1-card-img green">👟</div>
+          <div class="a1-card-body">
+            <div class="a1-card-title">Nike 에어맥스 270 (275mm)</div>
+            <div class="a1-card-sub">📍 강남 오피스 · 개발팀</div>
+            <div class="a1-card-row">
+              <div class="a1-price"><span class="a1-badge share">무료 나눔</span></div>
+              <div class="a1-meta">♡ 5</div>
+            </div>
+          </div>
+        </div>
+        <div class="a1-card">
+          <div class="a1-card-img blue">📗</div>
+          <div class="a1-card-body">
+            <div class="a1-card-title">클린 코드 (로버트 마틴)</div>
+            <div class="a1-card-sub">📍 위워크 · 마케팅팀</div>
+            <div class="a1-card-row">
+              <div class="a1-price">15,000원</div>
+              <div class="a1-meta">♡ 3</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="a1-nav">
+        <div class="a1-nav-item active"><div class="a1-nav-icon">🏠</div>홈</div>
+        <div class="a1-nav-item"><div class="a1-nav-icon">💬</div>채팅</div>
+        <div class="a1-nav-item"><div class="a1-nav-icon">📢</div>공지</div>
+        <div class="a1-nav-item"><div class="a1-nav-icon">🔔</div>알림</div>
+        <div class="a1-nav-item"><div class="a1-nav-icon">👤</div>마이</div>
+      </div>
+    </div>
+    <button class="pick-btn a" onclick="alert('안 1 선택!')">이 디자인으로 선택</button>
+  </div>
+
+  <!-- ===== 안 2: 기업 미니멀 ===== -->
+  <div class="phone-wrap">
+    <div class="label">안 2 · 기업 미니멀 (다크 네이비 + 시안)</div>
+    <div class="phone a2">
+      <div class="a2-header">
+        <div class="a2-logo">◆ 사내<span>마켓</span></div>
+        <button class="a2-btn">+ 글쓰기</button>
+      </div>
+      <div class="a2-body">
+        <div class="a2-search-bar">
+          <input placeholder="검색어를 입력하세요" />
+        </div>
+        <div class="a2-tab-bar">
+          <div class="a2-tab active">전체</div>
+          <div class="a2-tab">전자기기</div>
+          <div class="a2-tab">패션</div>
+          <div class="a2-tab">도서</div>
+          <div class="a2-tab">가구</div>
+          <div class="a2-tab">스포츠</div>
+        </div>
+        <div class="a2-list">
+          <div class="a2-item">
+            <div class="a2-thumb">💻</div>
+            <div class="a2-info">
+              <div class="a2-title">MacBook Pro 2021 M1</div>
+              <div class="a2-sub">디자인팀 · 본사 3층 · 2시간 전</div>
+            </div>
+            <div class="a2-right">
+              <div class="a2-price">1,200,000원</div>
+              <div class="a2-badge">협의가능</div>
+            </div>
+          </div>
+          <div class="a2-item">
+            <div class="a2-thumb g">👟</div>
+            <div class="a2-info">
+              <div class="a2-title">Nike 에어맥스 270</div>
+              <div class="a2-sub">개발팀 · 강남오피스 · 5시간 전</div>
+            </div>
+            <div class="a2-right">
+              <div class="a2-price">무료</div>
+              <div class="a2-badge share">나눔</div>
+            </div>
+          </div>
+          <div class="a2-item">
+            <div class="a2-thumb o">📗</div>
+            <div class="a2-info">
+              <div class="a2-title">클린 코드 (로버트 마틴)</div>
+              <div class="a2-sub">마케팅팀 · 위워크 · 어제</div>
+            </div>
+            <div class="a2-right">
+              <div class="a2-price">15,000원</div>
+              <div class="a2-badge sale">판매중</div>
+            </div>
+          </div>
+          <div class="a2-item">
+            <div class="a2-thumb">🎮</div>
+            <div class="a2-info">
+              <div class="a2-title">PS5 듀얼센스 컨트롤러</div>
+              <div class="a2-sub">개발팀 · 본사 2층 · 2일 전</div>
+            </div>
+            <div class="a2-right">
+              <div class="a2-price">60,000원</div>
+              <div class="a2-badge sale">판매중</div>
+            </div>
+          </div>
+          <div class="a2-item">
+            <div class="a2-thumb g">🪴</div>
+            <div class="a2-info">
+              <div class="a2-title">공기정화 식물 (몬스테라)</div>
+              <div class="a2-sub">인사팀 · 위워크 · 3일 전</div>
+            </div>
+            <div class="a2-right">
+              <div class="a2-price">무료</div>
+              <div class="a2-badge share">나눔</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="a2-nav">
+        <div class="a2-nav-item active"><div class="a2-nav-icon">⊞</div>홈</div>
+        <div class="a2-nav-item"><div class="a2-nav-icon">✉</div>채팅</div>
+        <div class="a2-nav-item"><div class="a2-nav-icon">📢</div>공지</div>
+        <div class="a2-nav-item"><div class="a2-nav-icon">🔔</div>알림</div>
+        <div class="a2-nav-item"><div class="a2-nav-icon">⊙</div>마이</div>
+      </div>
+    </div>
+    <button class="pick-btn b" onclick="alert('안 2 선택!')">이 디자인으로 선택</button>
+  </div>
+
+  <!-- ===== 안 3: 토스 모던 ===== -->
+  <div class="phone-wrap">
+    <div class="label">안 3 · 토스 모던 (바이올렛 그라디언트)</div>
+    <div class="phone a3" style="position:relative;">
+      <div class="a3-header">
+        <div class="a3-logo">사내<span>마켓</span></div>
+        <div class="a3-header-right">
+          <button class="a3-icon-btn">🔔</button>
+          <button class="a3-icon-btn">👤</button>
+        </div>
+      </div>
+      <div class="a3-body">
+        <div class="a3-banner">
+          <div class="a3-banner-label">📢 공지사항</div>
+          <div class="a3-banner-title">이번 주 나눔 이벤트 진행 중!</div>
+          <div class="a3-banner-sub">나눔 게시글 작성 시 커피 쿠폰 증정 →</div>
+        </div>
+        <div class="a3-search">
+          <input placeholder="어떤 물건을 찾으세요?" />
+          <button class="a3-search-btn">🔍</button>
+        </div>
+        <div class="a3-cats">
+          <div class="a3-cat active">전체</div>
+          <div class="a3-cat">📱 전자</div>
+          <div class="a3-cat">👗 패션</div>
+          <div class="a3-cat">📚 도서</div>
+          <div class="a3-cat">🏠 가구</div>
+          <div class="a3-cat">⚽ 스포츠</div>
+        </div>
+        <div class="a3-card">
+          <div class="a3-card-img">💻</div>
+          <div class="a3-card-body">
+            <div>
+              <div class="a3-card-title">MacBook Pro 2021 M1</div>
+              <div class="a3-card-team">디자인팀 · 본사 3층 카페</div>
+            </div>
+            <div class="a3-card-bottom">
+              <div>
+                <div class="a3-price">1,200,000원</div>
+                <div class="a3-negotiate">가격 협의 가능</div>
+              </div>
+              <div class="a3-heart">♡ 12</div>
+            </div>
+          </div>
+        </div>
+        <div class="a3-card">
+          <div class="a3-card-img g">👟</div>
+          <div class="a3-card-body">
+            <div>
+              <div class="a3-card-title">Nike 에어맥스 270 (275mm)</div>
+              <div class="a3-card-team">개발팀 · 강남 오피스</div>
+            </div>
+            <div class="a3-card-bottom">
+              <div class="a3-price share">무료 나눔</div>
+              <div class="a3-heart">♡ 5</div>
+            </div>
+          </div>
+        </div>
+        <div class="a3-card">
+          <div class="a3-card-img b">📗</div>
+          <div class="a3-card-body">
+            <div>
+              <div class="a3-card-title">클린 코드 (로버트 마틴)</div>
+              <div class="a3-card-team">마케팅팀 · 위워크</div>
+            </div>
+            <div class="a3-card-bottom">
+              <div class="a3-price">15,000원</div>
+              <div class="a3-heart">♡ 3</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="a3-fab">+</div>
+      <div class="a3-nav">
+        <div class="a3-nav-item active"><div class="a3-nav-icon">🏠</div>홈</div>
+        <div class="a3-nav-item"><div class="a3-nav-icon">💬</div>채팅</div>
+        <div class="a3-nav-item"><div class="a3-nav-icon">📢</div>공지</div>
+        <div class="a3-nav-item"><div class="a3-nav-icon">🔔</div>알림</div>
+        <div class="a3-nav-item"><div class="a3-nav-icon">👤</div>마이</div>
+      </div>
+    </div>
+    <button class="pick-btn c" onclick="alert('안 3 선택!')">이 디자인으로 선택</button>
+  </div>
+
+</div>
+</body>
+</html>
