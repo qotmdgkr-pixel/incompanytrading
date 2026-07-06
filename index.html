@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- PWA -->
+    <link rel="manifest" href="/incompanytrading/manifest.json" />
+    <meta name="theme-color" content="#2563EB" />
+
+    <!-- iOS PWA -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="사내마켓" />
+    <link rel="apple-touch-icon" href="/incompanytrading/icons/icon-192.png" />
+    <link rel="apple-touch-startup-image" href="/incompanytrading/icons/icon-512.png" />
+
+    <!-- SEO / Open Graph -->
+    <meta name="description" content="임직원 전용 중고거래 플랫폼" />
+
+    <title>사내마켓</title>
+    <script type="module" crossorigin src="/incompanytrading/assets/index-DSL6ruZu.js"></script>
+    <link rel="stylesheet" crossorigin href="/incompanytrading/assets/index-DQvVWccJ.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(console.error);
+        });
+      }
+    </script>
+  </body>
+</html>
